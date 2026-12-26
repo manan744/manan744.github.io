@@ -2407,3 +2407,221 @@ a.logo {
         white-space: nowrap;
     }
 }
+
+/* Exhibition announcement */
+.event-bar {
+    display: flex;
+    align-items: center;
+    background: #14171c;
+    color: #fff;
+    font-size: 0.88rem;
+    line-height: 1.35;
+}
+
+.event-bar a {
+    flex: 1;
+    color: #fff;
+    text-decoration: none;
+    padding: 0.6rem 0.4rem 0.6rem 5%;
+    text-align: center;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 0.3rem;
+}
+
+.event-bar strong {
+    color: #ffd48a;
+    font-weight: 600;
+}
+
+.event-bar-more {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.event-bar-close {
+    background: none;
+    border: none;
+    color: #fff;
+    opacity: 0.75;
+    font-size: 1.4rem;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.event-bar.is-live {
+    background: #7a1631;
+}
+
+.live-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff4d5e;
+    margin-right: 0.4rem;
+    vertical-align: middle;
+    box-shadow: 0 0 0 0 rgba(255, 77, 94, 0.6);
+    animation: livePulse 1.8s infinite;
+}
+
+@keyframes livePulse {
+    70% { box-shadow: 0 0 0 8px rgba(255, 77, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 77, 94, 0); }
+}
+
+.event-section {
+    max-width: 1200px;
+    margin: 0 auto 3.5rem;
+    padding: 0 5%;
+}
+
+.event-card {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 2.2rem 2.4rem;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #14171c 0%, #23324a 100%);
+    color: #e7ebf1;
+    box-shadow: 0 18px 50px rgba(20, 23, 28, 0.25);
+}
+
+.event-card .eyebrow {
+    color: #ffd48a;
+}
+
+.event-card h2 {
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 0.4rem;
+}
+
+.event-name {
+    font-size: 1.05rem;
+    color: #fff;
+    margin-bottom: 0.2rem;
+}
+
+.event-where {
+    font-size: 1.02rem;
+    margin-bottom: 1rem;
+}
+
+.event-where strong {
+    color: #fff;
+}
+
+.event-days {
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+    max-width: 380px;
+}
+
+.event-days li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0.8rem;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 0.95rem;
+}
+
+.event-days li.is-today {
+    background: rgba(255, 212, 138, 0.18);
+    color: #fff;
+}
+
+.event-days em {
+    font-style: normal;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #14171c;
+    background: #ffd48a;
+    border-radius: 999px;
+    padding: 0.05rem 0.5rem;
+    margin-left: 0.3rem;
+}
+
+.event-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.event-actions .cta-button {
+    width: 100%;
+}
+
+.event-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.7rem;
+}
+
+.event-links .cta-button.secondary {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.45);
+    padding: 10px 12px;
+}
+
+.event-links .cta-button.secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 860px) {
+    .event-section {
+        margin-bottom: 2.5rem;
+        padding: 0 4%;
+    }
+
+    .event-card {
+        grid-template-columns: 1fr;
+        gap: 1.4rem;
+        padding: 1.6rem 1.3rem;
+        border-radius: 18px;
+    }
+
+    .event-days {
+        max-width: none;
+    }
+
+    .event-actions .cta-button.big {
+        white-space: normal;
+    }
+
+    .event-bar {
+        font-size: 0.8rem;
+    }
+}
+
+.event-bar-more {
+    margin-left: 0.5rem;
+}
+
+@media (max-width: 860px) {
+    .event-bar a {
+        flex-direction: column;
+        gap: 0.1rem;
+        padding-left: 44px;
+    }
+
+    .event-bar .eb-sep {
+        display: none;
+    }
+
+    .event-bar-more {
+        margin-left: 0;
+    }
+}

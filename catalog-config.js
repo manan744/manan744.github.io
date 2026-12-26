@@ -8,6 +8,25 @@ window.GLASSMIC_CONTACT = {
     email: 'glassmicindia@gmail.com'
 };
 
+// Upcoming exhibition. Shown automatically until the last day closes, then
+// hidden. To announce the next show, replace this block (or set it to null).
+window.GLASSMIC_EVENT = {
+    id: 'mumbai-feb-2027',
+    city: 'Mumbai',
+    name: '',            // exhibition name, e.g. 'Gifts World Expo' (optional)
+    hall: 'Hall 3',
+    stall: '',           // stall number, when allotted (optional)
+    venue: 'Bombay Exhibition Centre, Goregaon (East), Mumbai',
+    dates: '26–28 Feb 2027',
+    days: [
+        { label: 'Fri, 26 Feb', hours: '10 am – 6 pm', start: '2027-02-26T10:00:00+05:30', end: '2027-02-26T18:00:00+05:30' },
+        { label: 'Sat, 27 Feb', hours: '10 am – 6 pm', start: '2027-02-27T10:00:00+05:30', end: '2027-02-27T18:00:00+05:30' },
+        { label: 'Sun, 28 Feb', hours: '10 am – 5 pm', start: '2027-02-28T10:00:00+05:30', end: '2027-02-28T17:00:00+05:30' }
+    ],
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=Bombay+Exhibition+Centre+Goregaon+East+Mumbai',
+    calendarUrl: 'assets/events/glassmic-mumbai-feb-2027.ics'
+};
+
 window.CATALOG = {
     // Volume shown by default on the homepage and in the catalogue viewer.
     defaultVolume: 'vol3',

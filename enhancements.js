@@ -110,6 +110,90 @@
         fab.addEventListener('click', openLeadModal);
         updateFab();
 
+        /* ---------- Upcoming exhibition (auto-hides once it is over) ---------- */
+        var ev = window.GLASSMIC_EVENT;
+        if (ev && ev.days && ev.days.length) {
+            var now = Date.now();
+            var times = ev.days.map(function (d) { return { day: d, start: Date.parse(d.start), end: Date.parse(d.end) }; });
+            var lastEnd = times[times.length - 1].end;
+            if (now < lastEnd) {
+                var live = times.filter(function (t) { return now >= t.start && now < t.end; })[0];
+                var next = times.filter(function (t) { return now < t.start; })[0];
+                var started = now >= times[0].start;
+                var where = ev.hall + (ev.stall ? ', Stall ' + ev.stall : '');
+                var showName = ev.name || (ev.city + ' exhibition');
+                var closing = function (t) { return t.day.hours.split('–').pop().trim(); };
+                var status;
+                if (live) status = "We're at the show today, until " + closing(live);
+                else if (started && next) status = 'Back tomorrow from 10 am';
+                else {
+                    var daysLeft = Math.ceil((times[0].start - now) / 86400000);
+                    status = daysLeft <= 1 ? 'Upcoming exhibition · starts tomorrow' : 'Upcoming exhibition · in ' + daysLeft + ' days';
+                }
+                var meetHref = WHATSAPP_BASE + encodeURIComponent(
+                    "Hi The Glassmic, I'll be visiting the " + showName + ' (' + ev.dates + ') and would like to meet you at ' + where + '.');
+                var escapeHtml = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+                // Slim bar above the header on every page
+                var barKey = 'glassmic.eventbar.' + ev.id;
+                var barHidden = false;
+                try { barHidden = sessionStorage.getItem(barKey) === '1'; } catch (e) { /* private mode */ }
+                var header = document.querySelector('.glass-header');
+                if (!barHidden && header) {
+                    var bar = document.createElement('div');
+                    bar.className = 'event-bar' + (live ? ' is-live' : '');
+                    bar.setAttribute('role', 'region');
+                    bar.setAttribute('aria-label', 'Exhibition announcement');
+                    bar.innerHTML =
+                        '<a href="index.html#event">' +
+                        (live ? '<strong><span class="live-dot" aria-hidden="true"></span>Live now</strong><span class="eb-sep"> · </span>' +
+                                '<span>' + escapeHtml(where) + ', Bombay Exhibition Centre until ' + escapeHtml(closing(live)) + '</span>'
+                              : '<strong>Meet us in ' + escapeHtml(ev.city) + '</strong><span class="eb-sep"> · </span>' +
+                                '<span>' + escapeHtml(ev.dates) + ' · ' + escapeHtml(where) + ', Bombay Exhibition Centre</span>') +
+                        '<span class="event-bar-more">Details →</span></a>' +
+                        '<button type="button" class="event-bar-close" aria-label="Hide announcement">&times;</button>';
+                    header.parentNode.insertBefore(bar, header);
+                    bar.querySelector('.event-bar-close').addEventListener('click', function () {
+                        bar.remove();
+                        try { sessionStorage.setItem(barKey, '1'); } catch (e) { /* private mode */ }
+                    });
+                }
+
+                // Full section on the homepage, right after the hero
+                var heroSection = document.querySelector('.hero-pro');
+                if (heroSection) {
+                    var section = document.createElement('section');
+                    section.id = 'event';
+                    section.className = 'event-section';
+                    section.innerHTML =
+                        '<div class="event-card">' +
+                        '<div class="event-main">' +
+                        '<p class="eyebrow">' + (live ? '<span class="live-dot" aria-hidden="true"></span>' : '') + escapeHtml(status) + '</p>' +
+                        '<h2>Meet us in ' + escapeHtml(ev.city) + '</h2>' +
+                        (ev.name ? '<p class="event-name">' + escapeHtml(ev.name) + '</p>' : '') +
+                        '<p class="event-where"><strong>' + escapeHtml(where) + '</strong> · ' + escapeHtml(ev.venue) + '</p>' +
+                        '<ul class="event-days">' + times.map(function (t) {
+                            var today = live && live === t;
+                            return '<li' + (today ? ' class="is-today"' : '') + '><span>' + escapeHtml(t.day.label) +
+                                (today ? ' <em>Today</em>' : '') + '</span><span>' + escapeHtml(t.day.hours) + '</span></li>';
+                        }).join('') + '</ul>' +
+                        '</div>' +
+                        '<div class="event-actions">' +
+                        (started ? '<button type="button" class="cta-button primary big event-selections">At our stall? Send your selections</button>' : '') +
+                        '<a class="cta-button whatsapp big" href="' + meetHref + '" target="_blank" rel="noopener">Book a meeting on WhatsApp</a>' +
+                        '<div class="event-links">' +
+                        '<a class="cta-button secondary" href="' + ev.calendarUrl + '" download>Add to calendar</a>' +
+                        '<a class="cta-button secondary" href="' + ev.mapUrl + '" target="_blank" rel="noopener">Directions</a>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>';
+                    heroSection.parentNode.insertBefore(section, heroSection.nextSibling);
+                    var sel = section.querySelector('.event-selections');
+                    if (sel) sel.addEventListener('click', openLeadModal);
+                }
+            }
+        }
+
         /* ---------- Gallery features (lightbox, basket buttons, search) ---------- */
         var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
         if (items.length) {

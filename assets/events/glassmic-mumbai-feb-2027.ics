@@ -1,0 +1,36 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Glassmic India//Exhibition//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:glassmic-mumbai-2027-day1@glassmicindia.com
+DTSTAMP:20261226T000000Z
+DTSTART:20270226T043000Z
+DTEND:20270226T123000Z
+SUMMARY:Visit The Glassmic – Hall 3\, Bombay Exhibition Centre (Day 1)
+LOCATION:Hall 3\, Bombay Exhibition Centre\, Goregaon East\, Mumbai
+DESCRIPTION:Meet The Glassmic at Hall 3. Glassware\, gifting and home décor. WhatsApp +91 98373 45999. https://glassmicindia.com
+URL:https://glassmicindia.com/#event
+END:VEVENT
+BEGIN:VEVENT
+UID:glassmic-mumbai-2027-day2@glassmicindia.com
+DTSTAMP:20261226T000000Z
+DTSTART:20270227T043000Z
+DTEND:20270227T123000Z
+SUMMARY:Visit The Glassmic – Hall 3\, Bombay Exhibition Centre (Day 2)
+LOCATION:Hall 3\, Bombay Exhibition Centre\, Goregaon East\, Mumbai
+DESCRIPTION:Meet The Glassmic at Hall 3. Glassware\, gifting and home décor. WhatsApp +91 98373 45999. https://glassmicindia.com
+URL:https://glassmicindia.com/#event
+END:VEVENT
+BEGIN:VEVENT
+UID:glassmic-mumbai-2027-day3@glassmicindia.com
+DTSTAMP:20261226T000000Z
+DTSTART:20270228T043000Z
+DTEND:20270228T113000Z
+SUMMARY:Visit The Glassmic – Hall 3\, Bombay Exhibition Centre (Day 3)
+LOCATION:Hall 3\, Bombay Exhibition Centre\, Goregaon East\, Mumbai
+DESCRIPTION:Meet The Glassmic at Hall 3. Glassware\, gifting and home décor. WhatsApp +91 98373 45999. https://glassmicindia.com
+URL:https://glassmicindia.com/#event
+END:VEVENT
+END:VCALENDAR
