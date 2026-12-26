@@ -8,6 +8,14 @@ window.GLASSMIC_CONTACT = {
     email: 'glassmicindia@gmail.com'
 };
 
+// Visitor statistics. Paste the ID from analytics.google.com (Admin → Data
+// streams → Measurement ID, looks like G-XXXXXXXXXX). Leave empty to turn off.
+// cloudflareToken is an optional alternative (Cloudflare Web Analytics).
+window.GLASSMIC_ANALYTICS = {
+    googleId: '',
+    cloudflareToken: ''
+};
+
 // Upcoming exhibition. Shown automatically until the last day closes, then
 // hidden. To announce the next show, replace this block (or set it to null).
 window.GLASSMIC_EVENT = {
