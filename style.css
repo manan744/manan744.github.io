@@ -2625,3 +2625,16 @@ a.logo {
         margin-left: 0;
     }
 }
+
+.detail-item p.gst {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--text-light);
+    margin-top: 0.3rem;
+}
+
+@media (max-width: 600px) {
+    .event-bar .eb-venue {
+        display: none;
+    }
+}

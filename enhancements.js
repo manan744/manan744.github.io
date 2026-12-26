@@ -149,7 +149,7 @@
                         (live ? '<strong><span class="live-dot" aria-hidden="true"></span>Live now</strong><span class="eb-sep"> · </span>' +
                                 '<span>' + escapeHtml(where) + ', Bombay Exhibition Centre until ' + escapeHtml(closing(live)) + '</span>'
                               : '<strong>Meet us in ' + escapeHtml(ev.city) + '</strong><span class="eb-sep"> · </span>' +
-                                '<span>' + escapeHtml(ev.dates) + ' · ' + escapeHtml(where) + ', Bombay Exhibition Centre</span>') +
+                                '<span>' + escapeHtml(ev.dates) + ' · ' + escapeHtml(where) + '<span class="eb-venue">, Bombay Exhibition Centre</span></span>') +
                         '<span class="event-bar-more">Details →</span></a>' +
                         '<button type="button" class="event-bar-close" aria-label="Hide announcement">&times;</button>';
                     header.parentNode.insertBefore(bar, header);

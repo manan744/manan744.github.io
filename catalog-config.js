@@ -15,7 +15,7 @@ window.GLASSMIC_EVENT = {
     city: 'Mumbai',
     name: '',            // exhibition name, e.g. 'Gifts World Expo' (optional)
     hall: 'Hall 3',
-    stall: '',           // stall number, when allotted (optional)
+    stall: 'J-56',
     venue: 'Bombay Exhibition Centre, Goregaon (East), Mumbai',
     dates: '26–28 Feb 2027',
     days: [
