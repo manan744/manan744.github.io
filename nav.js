@@ -1,18 +1,18 @@
-// Hamburger Menu Toggle
+// Hamburger menu toggle
 document.addEventListener('DOMContentLoaded', function () {
-    const toggle = document.querySelector('.nav-toggle');
-    const nav = document.querySelector('nav');
+    var toggle = document.querySelector('.nav-toggle');
+    var nav = document.querySelector('nav');
+    if (!toggle || !nav) return;
 
-    if (toggle && nav) {
-        toggle.addEventListener('click', function () {
-            nav.classList.toggle('nav-open');
-        });
-
-        // Close menu when a nav link is clicked
-        document.querySelectorAll('.nav-links a').forEach(function (link) {
-            link.addEventListener('click', function () {
-                nav.classList.remove('nav-open');
-            });
-        });
+    function setOpen(open) {
+        nav.classList.toggle('nav-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
     }
+    toggle.addEventListener('click', function () {
+        setOpen(!nav.classList.contains('nav-open'));
+    });
+    // Close the menu when a link is chosen
+    document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { setOpen(false); });
+    });
 });

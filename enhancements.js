@@ -1,5 +1,5 @@
 // Site enhancements: lightbox, inquiry basket, code search, scroll reveal,
-// WhatsApp button, hero slideshow. Feature-detects what each page needs.
+// WhatsApp button, shareable product links. Feature-detects what each page needs.
 // Must load BEFORE form-handler.js on pages without the inline lead modal.
 (function () {
     var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -110,13 +110,102 @@
         fab.addEventListener('click', openLeadModal);
         updateFab();
 
+        /* ---------- Upcoming exhibition (auto-hides once it is over) ---------- */
+        var ev = window.GLASSMIC_EVENT;
+        if (ev && ev.days && ev.days.length) {
+            var now = Date.now();
+            var times = ev.days.map(function (d) { return { day: d, start: Date.parse(d.start), end: Date.parse(d.end) }; });
+            var lastEnd = times[times.length - 1].end;
+            if (now < lastEnd) {
+                var live = times.filter(function (t) { return now >= t.start && now < t.end; })[0];
+                var next = times.filter(function (t) { return now < t.start; })[0];
+                var started = now >= times[0].start;
+                var where = ev.hall + (ev.stall ? ', Stall ' + ev.stall : '');
+                var showName = ev.name || (ev.city + ' exhibition');
+                var closing = function (t) { return t.day.hours.split('–').pop().trim(); };
+                var status;
+                if (live) status = "We're at the show today, until " + closing(live);
+                else if (started && next) status = 'Back tomorrow from 10 am';
+                else {
+                    var daysLeft = Math.ceil((times[0].start - now) / 86400000);
+                    status = daysLeft <= 1 ? 'Upcoming exhibition · starts tomorrow' : 'Upcoming exhibition · in ' + daysLeft + ' days';
+                }
+                var meetHref = WHATSAPP_BASE + encodeURIComponent(
+                    "Hi The Glassmic, I'll be visiting the " + showName + ' (' + ev.dates + ') and would like to meet you at ' + where + '.');
+                var escapeHtml = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+
+                // Slim bar above the header on every page
+                var barKey = 'glassmic.eventbar.' + ev.id;
+                var barHidden = false;
+                try { barHidden = sessionStorage.getItem(barKey) === '1'; } catch (e) { /* private mode */ }
+                var header = document.querySelector('.glass-header');
+                if (!barHidden && header) {
+                    var bar = document.createElement('div');
+                    bar.className = 'event-bar' + (live ? ' is-live' : '');
+                    bar.setAttribute('role', 'region');
+                    bar.setAttribute('aria-label', 'Exhibition announcement');
+                    bar.innerHTML =
+                        '<a href="index.html#event">' +
+                        (live ? '<strong><span class="live-dot" aria-hidden="true"></span>Live now</strong><span class="eb-sep"> · </span>' +
+                                '<span>' + escapeHtml(where) + ', Bombay Exhibition Centre until ' + escapeHtml(closing(live)) + '</span>'
+                              : '<strong>Meet us in ' + escapeHtml(ev.city) + '</strong><span class="eb-sep"> · </span>' +
+                                '<span>' + escapeHtml(ev.dates) + ' · ' + escapeHtml(where) + ', Bombay Exhibition Centre</span>') +
+                        '<span class="event-bar-more">Details →</span></a>' +
+                        '<button type="button" class="event-bar-close" aria-label="Hide announcement">&times;</button>';
+                    header.parentNode.insertBefore(bar, header);
+                    bar.querySelector('.event-bar-close').addEventListener('click', function () {
+                        bar.remove();
+                        try { sessionStorage.setItem(barKey, '1'); } catch (e) { /* private mode */ }
+                    });
+                }
+
+                // Full section on the homepage, right after the hero
+                var heroSection = document.querySelector('.hero-pro');
+                if (heroSection) {
+                    var section = document.createElement('section');
+                    section.id = 'event';
+                    section.className = 'event-section';
+                    section.innerHTML =
+                        '<div class="event-card">' +
+                        '<div class="event-main">' +
+                        '<p class="eyebrow">' + (live ? '<span class="live-dot" aria-hidden="true"></span>' : '') + escapeHtml(status) + '</p>' +
+                        '<h2>Meet us in ' + escapeHtml(ev.city) + '</h2>' +
+                        (ev.name ? '<p class="event-name">' + escapeHtml(ev.name) + '</p>' : '') +
+                        '<p class="event-where"><strong>' + escapeHtml(where) + '</strong> · ' + escapeHtml(ev.venue) + '</p>' +
+                        '<ul class="event-days">' + times.map(function (t) {
+                            var today = live && live === t;
+                            return '<li' + (today ? ' class="is-today"' : '') + '><span>' + escapeHtml(t.day.label) +
+                                (today ? ' <em>Today</em>' : '') + '</span><span>' + escapeHtml(t.day.hours) + '</span></li>';
+                        }).join('') + '</ul>' +
+                        '</div>' +
+                        '<div class="event-actions">' +
+                        (started ? '<button type="button" class="cta-button primary big event-selections">At our stall? Send your selections</button>' : '') +
+                        '<a class="cta-button whatsapp big" href="' + meetHref + '" target="_blank" rel="noopener">Book a meeting on WhatsApp</a>' +
+                        '<div class="event-links">' +
+                        '<a class="cta-button secondary" href="' + ev.calendarUrl + '" download>Add to calendar</a>' +
+                        '<a class="cta-button secondary" href="' + ev.mapUrl + '" target="_blank" rel="noopener">Directions</a>' +
+                        '</div>' +
+                        '</div>' +
+                        '</div>';
+                    heroSection.parentNode.insertBefore(section, heroSection.nextSibling);
+                    var sel = section.querySelector('.event-selections');
+                    if (sel) sel.addEventListener('click', openLeadModal);
+                }
+            }
+        }
+
         /* ---------- Gallery features (lightbox, basket buttons, search) ---------- */
         var items = Array.prototype.slice.call(document.querySelectorAll('.gallery-item'));
         if (items.length) {
             var entries = items.map(function (item) {
                 var img = item.querySelector('img');
                 var tag = item.querySelector('.image-tag');
-                return { item: item, src: img ? img.src : '', alt: img ? img.alt : '', code: tag ? tag.textContent.trim() : '' };
+                return {
+                    item: item,
+                    src: img ? (img.getAttribute('data-full') || img.src) : '',
+                    alt: img ? img.alt : '',
+                    code: tag ? tag.textContent.trim() : ''
+                };
             });
 
             // + buttons (only where a product code exists)
@@ -148,7 +237,11 @@
                 '<button class="lb-prev" aria-label="Previous">&#10094;</button>' +
                 '<figure><img alt=""><figcaption>' +
                 '<span class="lb-code"></span>' +
-                '<button type="button" class="cta-button lb-add"></button>' +
+                '<div class="lb-actions">' +
+                '<button type="button" class="lb-btn lb-add"></button>' +
+                '<a class="lb-btn lb-wa" target="_blank" rel="noopener">WhatsApp</a>' +
+                '<button type="button" class="lb-btn lb-share">Share</button>' +
+                '</div>' +
                 '</figcaption></figure>' +
                 '<button class="lb-next" aria-label="Next">&#10095;</button>';
             document.body.appendChild(lightbox);
@@ -156,6 +249,16 @@
             var lbImg = lightbox.querySelector('img');
             var lbCode = lightbox.querySelector('.lb-code');
             var lbAdd = lightbox.querySelector('.lb-add');
+            var lbWa = lightbox.querySelector('.lb-wa');
+            var lbShare = lightbox.querySelector('.lb-share');
+            var pageName = (document.querySelector('.section-header h1') || {}).textContent || document.title;
+
+            function productUrl(e) {
+                var u = new URL(window.location.href);
+                u.hash = '';
+                if (e.code) u.searchParams.set('p', e.code); else u.searchParams.delete('p');
+                return u.toString();
+            }
             var current = -1;
             var lastFocus = null;
 
@@ -167,6 +270,10 @@
                 lbCode.textContent = e.code;
                 lbCode.style.display = e.code ? '' : 'none';
                 lbAdd.style.display = e.code ? '' : 'none';
+                lbWa.href = whatsappHref([]).split('?')[0] + '?text=' + encodeURIComponent(e.code
+                    ? "Hi The Glassmic, I'm interested in " + e.code + ' (' + pageName.trim() + '). ' + productUrl(e)
+                    : "Hi The Glassmic, I'm interested in this product from your " + pageName.trim() + ': ' + productUrl(e));
+                if (e.code && lightbox.classList.contains('active')) history.replaceState(null, '', productUrl(e));
                 refreshLbAdd();
                 // preload neighbours
                 [current + 1, current - 1].forEach(function (j) {
@@ -183,13 +290,15 @@
             }
             function openLightbox(i, origin) {
                 lastFocus = origin || null;
-                showIndex(i);
                 lightbox.classList.add('active');
+                showIndex(i);
                 document.body.style.overflow = 'hidden';
                 lightbox.querySelector('.lb-close').focus();
             }
             function closeLightbox() {
                 lightbox.classList.remove('active');
+                var u = new URL(window.location.href);
+                if (u.searchParams.has('p')) { u.searchParams.delete('p'); history.replaceState(null, '', u); }
                 document.body.style.overflow = '';
                 if (lastFocus && lastFocus.focus) lastFocus.focus();
             }
@@ -205,6 +314,20 @@
             lightbox.querySelector('.lb-close').addEventListener('click', closeLightbox);
             lightbox.querySelector('.lb-prev').addEventListener('click', function () { showIndex(current - 1); });
             lightbox.querySelector('.lb-next').addEventListener('click', function () { showIndex(current + 1); });
+            lbShare.addEventListener('click', function () {
+                var e = entries[current];
+                if (!e) return;
+                var url = productUrl(e);
+                var data = { title: (e.code || 'Product') + ' · The Glassmic', text: (e.code ? e.code + ' from ' : '') + 'The Glassmic ' + pageName.trim(), url: url };
+                if (navigator.share) {
+                    navigator.share(data).catch(function () { /* cancelled */ });
+                } else if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url).then(function () {
+                        lbShare.textContent = 'Link copied';
+                        setTimeout(function () { lbShare.textContent = 'Share'; }, 1500);
+                    });
+                }
+            });
             lbAdd.addEventListener('click', function () {
                 var e = entries[current];
                 if (e && e.code) toggleCode(e.code, e.btn);
@@ -245,6 +368,17 @@
                 refreshLbAdd();
             }
 
+            // Shared product link (?p=TGI/437/B) opens that product directly.
+            var wanted = new URLSearchParams(window.location.search).get('p');
+            if (wanted) {
+                var at = -1;
+                entries.forEach(function (e, i) { if (at === -1 && e.code === wanted) at = i; });
+                if (at !== -1) {
+                    entries[at].item.scrollIntoView({ block: 'center' });
+                    openLightbox(at, entries[at].item);
+                }
+            }
+
             // Search by product code (only when codes exist on the page)
             if (entries.some(function (e) { return e.code; })) {
                 var header = document.querySelector('.section-header');
@@ -283,7 +417,7 @@
            OS feature and cannot be blocked by any website.) */
         document.addEventListener('contextmenu', function (e) {
             if (e.target.closest && e.target.closest(
-                '.gallery-item, #lightbox, .card-image, .collection-banner, .hero-slides, .story-card')) {
+                '.gallery-item, #lightbox, .card-image, .collection-banner, .hero-mosaic, .story-card, .cat-page')) {
                 e.preventDefault();
             }
         });
@@ -333,39 +467,6 @@
                 if (!sweepTimer) sweepTimer = setTimeout(sweep, 180);
             }
             window.addEventListener('scroll', onScroll, { passive: true });
-        }
-
-        /* ---------- Hero slideshow (homepage) ---------- */
-        var hero = document.querySelector('.hero-card');
-        if (hero && !reduceMotion) {
-            var slides = [
-                'assets/og-cover.jpg',
-                'assets/collections/vol3/neer/neer_p13_0.jpeg',
-                'assets/collections/vol3/navrang/navrang_p37_3.jpeg',
-                'assets/collections/vol3/divine-diwali/divine-diwali_p16_1.jpeg'
-            ];
-            var deck = document.createElement('div');
-            deck.className = 'hero-slides';
-            deck.setAttribute('aria-hidden', 'true');
-            slides.forEach(function (src, i) {
-                var im = document.createElement('img');
-                im.src = src;
-                im.alt = '';
-                if (i === 0) im.className = 'active';
-                deck.appendChild(im);
-            });
-            var veil = document.createElement('div');
-            veil.className = 'hero-veil';
-            hero.insertBefore(veil, hero.firstChild);
-            hero.insertBefore(deck, hero.firstChild);
-            hero.classList.add('has-slides');
-            var idx = 0;
-            setInterval(function () {
-                var imgs = deck.querySelectorAll('img');
-                imgs[idx].classList.remove('active');
-                idx = (idx + 1) % imgs.length;
-                imgs[idx].classList.add('active');
-            }, 5000);
         }
     });
 })();

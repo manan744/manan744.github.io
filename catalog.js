@@ -29,15 +29,25 @@ document.addEventListener('DOMContentLoaded', function () {
                     '<span class="coming-soon">Coming soon</span>' +
                     '</div>';
             }
+            var links = window.glassmicLinks;
             var view = v.viewUrl
-                ? '<a class="cta-button" href="' + v.viewUrl + '" target="_blank" rel="noopener">View</a>'
+                ? '<a class="cta-button primary" href="' + v.viewUrl + '">View online</a>'
                 : '';
             var download = v.downloadUrl
-                ? '<a class="cta-button primary" href="' + v.downloadUrl + '" target="_blank" rel="noopener">Download</a>'
+                ? '<a class="cta-button secondary" href="' + v.downloadUrl + '" download>Download PDF' +
+                  (v.downloadSize ? ' · ' + v.downloadSize : '') + '</a>'
                 : '';
+            var extra = links
+                ? '<div class="volume-extra">Get it sent to you: ' +
+                  '<a href="' + links.whatsapp(links.catalogueRequest(v)) + '" target="_blank" rel="noopener">WhatsApp</a> · ' +
+                  '<a href="' + links.email(v.title + ' catalogue request', links.catalogueRequest(v)) + '">Email</a>' +
+                  (v.fullUrl ? ' · <a href="' + v.fullUrl + '" rel="noopener">Print quality (' + v.fullSize + ')</a>' : '') +
+                  '</div>'
+                : '';
+            var pages = v.pages ? '<small>' + v.pages + ' pages · opens instantly, no download needed</small>' : note;
             return '<div class="volume-row">' +
-                '<div class="volume-info"><strong>' + v.title + '</strong>' + sub + note + '</div>' +
-                '<div class="volume-actions">' + view + download + '</div>' +
+                '<div class="volume-info"><strong>' + v.title + '</strong>' + sub + pages + '</div>' +
+                '<div class="volume-actions">' + view + download + '</div>' + extra +
                 '</div>';
         }).join('');
 
@@ -46,7 +56,7 @@ document.addEventListener('DOMContentLoaded', function () {
             '<button class="modal-close" aria-label="Close">&times;</button>' +
             '<div class="modal-body">' +
             '<h3 id="catalogChooserTitle">Our Catalogue</h3>' +
-            '<p>Choose a volume to view online or download &amp; share.</p>' +
+            '<p>View it right here, download a light PDF, or have it sent to you.</p>' +
             '<div class="volume-list">' + rows + '</div>' +
             '</div></div>';
 
