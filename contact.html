@@ -16,8 +16,10 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="style.css?v=5">
+    <link rel="stylesheet" href="style.css?v=6">
     <link rel="icon" type="image/png" href="assets/glassmic.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 
@@ -26,8 +28,7 @@
         <!-- Background Orbs -->
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
-        <!-- Interactive Background Logo -->
-        <img src="assets/glassmic.png" alt="" class="interactive-bg">
+        
 
 
         <header class="glass-header">
@@ -36,13 +37,13 @@
                     <li><a href="index.html">Home</a></li>
                     <li><a href="index.html#collections">Collections</a></li>
                 </ul>
-                <div class="logo">THE GLASSMIC</div>
+                <a href="index.html" class="logo" aria-label="The Glassmic — home">THE GLASSMIC</a>
                 <ul class="nav-links right">
-                    <li><a href="https://github.com/manan744/manan744.github.io/releases/download/v2.0.0/the.glassmic.VOLUME.3.pdf" data-catalog-open>Catalogue</a></li>
+                    <li><a href="catalogue.html">Catalogue</a></li>
                     <li><a href="about.html">About Us</a></li>
                     <li><a href="contact.html" class="active">Contact</a></li>
                 </ul>
-                <button class="nav-toggle" aria-label="Menu">☰</button>
+                <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
             </nav>
         </header>
 
@@ -50,39 +51,76 @@
             <section class="subpage-section">
                 <div class="glass-card page-card contact-page-card">
                     <h1>Get in Touch</h1>
-                    <p class="subtitle">Reach out to us directly for any inquiries.</p>
+                    <p class="subtitle">For quotations, bulk and custom orders, reach us directly.</p>
+
+                    <div class="contact-actions">
+                        <a class="contact-action whatsapp" href="https://wa.me/919837345999?text=Hi%20The%20Glassmic%2C%20I%27d%20like%20to%20discuss%20a%20bulk%20order." target="_blank" rel="noopener">
+                            <strong>WhatsApp</strong><span>Fastest reply</span>
+                        </a>
+                        <a class="contact-action" href="tel:+919837345999">
+                            <strong>Call</strong><span>+91 98373 45999</span>
+                        </a>
+                        <a class="contact-action" href="mailto:glassmicindia@gmail.com?subject=Enquiry%20from%20website">
+                            <strong>Email</strong><span>glassmicindia@gmail.com</span>
+                        </a>
+                    </div>
 
                     <div class="contact-details-centered">
                         <div class="detail-item">
-                            <h3>Phone</h3>
-                            <p>+91 98373 45999</p>
+                            <h2>Address</h2>
+                            <p>Firozabad, Uttar Pradesh, India</p>
                         </div>
                         <div class="detail-item">
-                            <h3>Email</h3>
-                            <p>glassmicindia@gmail.com</p>
+                            <h2>Catalogue</h2>
+                            <p><a href="catalogue.html">View the catalogue online</a></p>
                         </div>
                         <div class="detail-item">
-                            <h3>Website</h3>
-                            <p>glassmicindia.com</p>
-                        </div>
-                        <div class="detail-item">
-                            <h3>Address</h3>
-                            <p>Firozabad, Uttar Pradesh</p>
+                            <h2>Quotation</h2>
+                            <p><button type="button" class="link-button" id="openModalBtn">Send us your requirements</button></p>
                         </div>
                     </div>
                 </div>
             </section>
         </main>
 
-        <footer class="glass-footer">
-            <p>&copy; 2026 The Glassmic . All rights reserved.</p>
+        <footer class="site-footer">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">THE GLASSMIC</div>
+                    <p>B2B glassware, gifting and home décor from Firozabad, India's City of Glass. Bulk and custom orders, delivered across India.</p>
+                </div>
+                <div class="footer-col">
+                    <h2>Explore</h2>
+                    <ul>
+                        <li><a href="vol3-neer.html">Neer</a></li>
+                        <li><a href="vol3-divine-diwali.html">Divine Diwali</a></li>
+                        <li><a href="vol3-navrang.html">Navrang</a></li>
+                        <li><a href="catalogue.html" data-catalog-open>Catalogue</a></li>
+                        <li><a href="about.html">About us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h2>Contact</h2>
+                    <ul>
+                        <li><a href="tel:+919837345999">+91 98373 45999</a></li>
+                        <li><a href="https://wa.me/919837345999" target="_blank" rel="noopener">WhatsApp us</a></li>
+                        <li><a href="mailto:glassmicindia@gmail.com">glassmicindia@gmail.com</a></li>
+                        <li><a href="https://www.instagram.com/glassmicindia/" target="_blank" rel="noopener">Instagram</a></li>
+                        <li>Firozabad, Uttar Pradesh, India</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 The Glassmic. All rights reserved.</span>
+                <span>Product images are watermarked and may not be reused without permission.</span>
+            </div>
         </footer>
     </div>
-    <script src="background-effect.js"></script>
-    <script src="nav.js"></script>
-    <script src="catalog-config.js?v=5"></script>
-    <script src="catalog.js?v=5"></script>
-    <script src="enhancements.js?v=5"></script>
+    <script src="nav.js?v=6"></script>
+    <script src="catalog-config.js?v=6"></script>
+    <script src="catalog.js?v=6"></script>
+    <script src="enhancements.js?v=6"></script>
+    <script src="form-handler.js?v=6"></script>
 </body>
 
 </html>
